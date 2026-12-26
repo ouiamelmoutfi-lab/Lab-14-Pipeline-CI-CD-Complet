@@ -1,28 +1,63 @@
 # Lab 14 — Pipeline CI/CD Complet : GitHub Actions, SonarQube et Docker
 
-Pipeline CI/CD complet pour une application Spring Boot : `build` (compilation, tests JUnit, artefact `test-reports`) → `sonarqube` (Quality Gate si `SONAR_TOKEN` et `SONAR_HOST_URL` sont définis) → `docker-build` (multi-stage) → `push` (publication sur GHCR).
+Réalisation complète et réelle du Lab 14 : application Spring Boot `3.3.5` (Java 17), tests unitaires JUnit 5, `Dockerfile` multi-stage, `sonar-project.properties`, et pipeline GitHub Actions complet à 4 jobs séquentiels (`build` → `sonarqube` → `docker-build` → `push` vers **GHCR**), **tous verts** en `2m 49s` avec l'artefact `test-reports` (`3.34 KB`). L'image publiée sur GHCR (`ghcr.io/ouiamelmoutfi-lab/lab-14-pipeline-ci-cd-complet:latest`) a ensuite été **réellement téléchargée (`docker pull`) et exécutée localement** sur le port `8092`.
 
-## Exécution locale
+- **Package GHCR public :** https://github.com/ouiamelmoutfi-lab/Lab-14-Pipeline-CI-CD-Complet/pkgs/container/lab-14-pipeline-ci-cd-complet
 
-```bash
-mvn -B clean test
-docker build -t myapp:latest .
-```
+> **Remarques :**
+> - Le job `sonarqube` s'active automatiquement dès que les secrets `SONAR_TOKEN` et `SONAR_HOST_URL` sont ajoutés au dépôt. Sans ces secrets, le pipeline reste vert en ignorant le scan SonarQube.
+> - Le port `8080` étant déjà occupé sur le poste hôte, le conteneur de vérification a été publié sur `8092:8080`.
 
-## Captures
+## Préparation, code source et pipeline
 
-**Figure 01 — Compilation et tests unitaires Spring Boot (`mvn -B clean test`).**
+**Figure 01 — Prérequis et structure du projet.** Java, Maven `3.9.9`, Docker `29.9.2`.
 
-![Maven test](captures/01-maven-test.png)
+![Prérequis Lab 14](captures/01-prerequis.png)
 
-> **Remarque :** L'analyse SonarQube complète et le push Docker Hub nécessitent les secrets `SONAR_TOKEN`, `SONAR_HOST_URL`, `DOCKER_USERNAME` et `DOCKER_PASSWORD`. Le pipeline GitHub Actions exécute réellement `build`, `docker-build` et la publication `push` vers **GHCR**.
+**Figure 02 — Contrôleur `HelloController.java` (`/hello`) et test JUnit `DemoApplicationTests.java`.**
 
-## Captures GitHub réelles
+![Code source et tests](captures/02-code-source.png)
 
-**Figure 02 — Page principale du dépôt GitHub.**
+**Figure 03 — `Dockerfile` multi-stage et `sonar-project.properties`.**
 
-![Dépôt GitHub Lab 14](captures/02-github-repo.png)
+![Dockerfile et SonarQube](captures/03-dockerfile-et-sonar.png)
 
-**Figure 03 — Pipeline CI/CD complet réussi (4 jobs verts en 2m 49s, artefact 	est-reports).**
+**Figure 04 — Structure du workflow `.github/workflows/ci-cd.yml` (4 jobs enchaînés + nom GHCR en minuscules).**
 
-![Actions CI/CD Lab 14](captures/03-github-actions-cicd.png)
+![Workflow CI/CD](captures/04-workflow-cicd.png)
+
+**Figure 05 — Exécution locale des tests unitaires (`mvn -B clean test`) et rapport Surefire.**
+
+![Tests Maven](captures/05-maven-test.png)
+
+## Exécution réelle de l'image publiée sur GHCR
+
+**Figure 06 — `docker pull` réel depuis GHCR.** Digest : `sha256:b4bac047c29b3de257a7adfeaf41e0f0f293395eed87797ecd81ed425a0a9424`.
+
+![Pull réel GHCR](captures/06-pull-ghcr.png)
+
+**Figure 07 — Exécution du conteneur (`-p 8092:8080`) et test `curl /hello`.** Réponse : `Hello from Spring Boot!`.
+
+![Run GHCR](captures/07-run-ghcr.png)
+
+**Figure 08 — Logs Spring Boot (`docker logs --tail 18 lab14-app`).**
+
+![Logs conteneur](captures/08-logs-ghcr.png)
+
+**Figure 09 — Taille et historique des couches (`docker images` & `docker history`).**
+
+![Image et couches](captures/09-image-info.png)
+
+## Captures GitHub, Actions et GHCR réelles
+
+**Figure 10 — Page principale du dépôt GitHub.**
+
+![Dépôt GitHub Lab 14](captures/10-github-repo.png)
+
+**Figure 11 — Pipeline GitHub Actions réussi (4 jobs verts en `2m 49s`, artefact `test-reports`).**
+
+![Actions CI/CD Lab 14](captures/11-github-actions-cicd.png)
+
+**Figure 12 — Package public publié sur GitHub Container Registry (GHCR).**
+
+![Package GHCR Lab 14](captures/12-github-package-ghcr.png)
