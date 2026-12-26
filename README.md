@@ -16,3 +16,13 @@ docker build -t myapp:latest .
 ![Maven test](captures/01-maven-test.png)
 
 > **Remarque :** L'analyse SonarQube complète et le push Docker Hub nécessitent les secrets `SONAR_TOKEN`, `SONAR_HOST_URL`, `DOCKER_USERNAME` et `DOCKER_PASSWORD`. Le pipeline GitHub Actions exécute réellement `build`, `docker-build` et la publication `push` vers **GHCR**.
+
+## Captures GitHub réelles
+
+**Figure 02 — Page principale du dépôt GitHub.**
+
+![Dépôt GitHub Lab 14](captures/02-github-repo.png)
+
+**Figure 03 — Pipeline CI/CD complet réussi (4 jobs verts en 2m 49s, artefact 	est-reports).**
+
+![Actions CI/CD Lab 14](captures/03-github-actions-cicd.png)
