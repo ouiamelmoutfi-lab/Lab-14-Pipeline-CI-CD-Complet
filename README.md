@@ -61,3 +61,19 @@ Réalisation complète et réelle du Lab 14 : application Spring Boot `3.3.5` (J
 **Figure 12 — Package public publié sur GitHub Container Registry (GHCR).**
 
 ![Package GHCR Lab 14](captures/12-github-package-ghcr.png)
+
+## Publication réelle sur Docker Hub et navigateur
+
+- **Docker Hub :** https://hub.docker.com/r/ouiam111oui/lab-14-pipeline-ci-cd-complet/tags
+
+**Figure 13 — `docker push` réel (`1.0` et `latest`), `docker rmi` et `docker pull` depuis Docker Hub.**
+
+![Docker Hub push pull](captures/13-dockerhub-push-pull.png)
+
+**Figure 14 — Dépôt et tags `latest` / `1.0` publiés en réel sur Docker Hub (`122.09 MB`).**
+
+![Tags Docker Hub Lab 14](captures/14-dockerhub-tags.png)
+
+**Figure 15 — Application Spring Boot servie depuis l'image du pipeline dans le navigateur (`http://localhost:8092/hello`).**
+
+![Navigateur hello Lab 14](captures/15-browser-hello.png)
